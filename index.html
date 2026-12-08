@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض بوكس 10 دجاج + 5 صحون صدور + أرز بسمتي 10 كيلو</title>
+  <!-- خط تجوال العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1e6b43;
+      --primary-hover: #165233;
+      --primary-light: #e8f5ee;
+      --bg-body: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --badge-green-bg: #dcfce7;
+      --badge-green-text: #166534;
+      --badge-blue-bg: #e0f2fe;
+      --badge-blue-text: #075985;
+      --badge-amber-bg: #fef3c7;
+      --badge-amber-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .cart-pill-btn {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cart-pill-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge-count {
+      background: #fff;
+      color: var(--primary);
+      padding: 1px 8px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    /* بطاقة المنتج الرئيسية */
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
+      border: 1px solid var(--border-color);
+    }
+
+    /* قسم الصورة */
+    .product-media {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #f9fafb;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .product-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .floating-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(30, 107, 67, 0.92);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    /* قسم معلومات المنتج */
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    /* الشارات (Badges) */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+    .badge-blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); }
+    .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
+
+    .product-short-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    /* قائمة المحتويات المختصرة */
+    .quick-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .spec-item {
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spec-item strong {
+      color: #0f172a;
+    }
+
+    /* السعر وزر الطلب */
+    .price-action-area {
+      border-top: 1px solid var(--border-color);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .price-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price-currency {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .qty-control-inline {
+      display: flex;
+      align-items: center;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .qty-num {
+      width: 42px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .order-now-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 15px 24px;
+      border-radius: var(--radius-md);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(30, 107, 67, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .order-now-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 107, 67, 0.35);
+    }
+
+    /* قسم تفاصيل العرض السفلي */
+    .details-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      margin-top: 24px;
+      border: 1px solid var(--border-color);
+    }
+
+    .details-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .details-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .details-intro {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .detail-row {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #1f2937;
+    }
+
+    .details-footer-note {
+      font-size: 0.9rem;
+      color: var(--badge-green-text);
+      background: var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* نافذة سلة المشتريات الجانبية (Cart Drawer) */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 1000;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-drawer.active {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f9fafb;
+    }
+
+    .cart-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .close-cart-btn {
+      background: #e5e7eb;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-cart-btn:hover {
+      background: #d1d5db;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+    }
+
+    .cart-item-card {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    .cart-item-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #eee;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* نموذج بيانات العميل داخل السلة */
+    .checkout-form {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 18px;
+      margin-top: 10px;
+    }
+
+    .checkout-form h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .cart-footer {
+      padding: 18px 24px;
+      border-top: 1px solid var(--border-color);
+      background: #f9fafb;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    .confirm-order-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .confirm-order-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* رسالة تأكيد الطلب */
+    .order-success-box {
+      text-align: center;
+      padding: 30px 15px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 14px;
+    }
+
+    /* التجاوب مع الشاشات الصغيرة */
+    @media (max-width: 820px) {
+      .product-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .product-media {
+        min-height: 280px;
+        order: -1;
+      }
+      .product-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>متجر مزارع الخير</span>
+      </a>
+      <button class="cart-pill-btn" onclick="openCart()">
+        <span>🛒 السلة</span>
+        <span class="cart-badge-count" id="headerCartSummary">0 | 0.000 ر.س</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <!-- بطاقة عرض المنتج -->
+    <section class="product-card">
+      <!-- العمود الأيمن: تفاصيل المنتج -->
+      <div class="product-info">
+        <div>
+          <h1 class="product-title" id="productTitle">عرض بوكس 10 دجاج + 5 صحون صدور + أرز بسمتي 10 كيلو</h1>
+          
+          <div class="badges-row">
+            <span class="badge badge-green">✓ طازج يومياً</span>
+            <span class="badge badge-blue">🚚 توصيل مجاني خلال 60 دقيقة</span>
+            <span class="badge badge-amber">⭐ عرض مميز</span>
+            <span class="badge badge-green">❄️ فاخر العضوية</span>
+          </div>
+
+          <p class="product-short-desc">
+            عرض دواجن الوطنية المتكامل: بوكس يحتوي على 10 حبات دجاج كامل طازج بوزن 900 جرام للحبة، و5 صحون صدور دجاج بوزن 500 جرام للصحن، وكيس أرز بسمتي فاخر بوزن 10 كيلو — كل ما تحتاجه لوجبات عائلتك في عرض واحد بسعر مميز.
+          </p>
+
+          <div class="quick-specs">
+            <div class="spec-item">
+              <span><strong>دجاج كامل:</strong> 10 حبات طازجة بوزن 900 جرام للحبة</span>
+              <span>🐔</span>
+            </div>
+            <div class="spec-item">
+              <span><strong>صدور دجاج:</strong> 5 صحون، وزن 500 جرام للصحن</span>
+              <span>🥩</span>
+            </div>
+            <div class="spec-item">
+              <span><strong>أرز بسمتي:</strong> كيس واحد بوزن 10 كيلو</span>
+              <span>🌾</span>
+            </div>
+            <div class="spec-item">
+              <span><strong>السعر:</strong> 35 ريال للعرض كامل</span>
+              <span>🏷️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-action-area">
+          <div class="price-row">
+            <div>
+              <span class="price-value">35.000</span>
+              <span class="price-currency">ر.س</span>
+            </div>
+            <div class="qty-control-inline" title="اختر الكمية">
+              <button type="button" class="qty-btn" onclick="changeMainQty(-1)">−</button>
+              <span class="qty-num" id="mainQty">1</span>
+              <button type="button" class="qty-btn" onclick="changeMainQty(1)">+</button>
+            </div>
+          </div>
+
+          <button type="button" class="order-now-btn" onclick="orderNow()">
+            <span>اطلب الآن</span>
+            <span>⚡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: صورة المنتج -->
+      <div class="product-media">
+        <span class="floating-tag">توفير العائلة</span>
+        <!-- يمكنك استبدال رابط الصورة أدناه بصورة منتجك الفعلية -->
+        <img 
+          id="productImg"
+          src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=900&q=80" 
+          alt="عرض بوكس 10 دجاج + 5 صحون صدور + أرز بسمتي 10 كيلو"
+        />
+      </div>
+    </section>
+
+    <!-- بطاقة تفاصيل العرض الإضافية -->
+    <section class="details-card">
+      <h2 class="details-title">تفاصيل العرض</h2>
+      <p class="details-intro">
+        يوفر لك عرض دواجن الوطنية باقة غذائية متكاملة تجمع الدجاج الطازج والصدور والأرز في بوكس واحد بسعر موفر. كل حبة دجاج منظفة ومجهزة بعناية لتمنحك أعلى درجات الطراوة، والصدور مقطعة ومعبأة بشكل يحفظ نكهتها.
+      </p>
+
+      <div class="details-list">
+        <div class="detail-row">
+          <strong>دجاج كامل طازج:</strong> 10 حبات وزن 900 جرام للحبة — لحم طري وطعم غني.
+        </div>
+        <div class="detail-row">
+          <strong>صدور دجاج:</strong> 5 صحون وزن 500 جرام للصحن — مثالية للشوي والسندويتش والطبخ الصحي.
+        </div>
+        <div class="detail-row">
+          <strong>أرز بسمتي كيس 10 كيلو:</strong> حبة طويلة ومذاق مثالي للكبسة والمندي والبرياني.
+        </div>
+        <div class="detail-row">
+          <strong>الإجمالي:</strong> 10 حبات دجاج + 5 صحون صدور + 10 كيلو أرز.
+        </div>
+        <div class="detail-row">
+          <strong>السعر:</strong> 35 ريال فقط لكامل الباقـة.
+        </div>
+      </div>
+
+      <div class="details-footer-note">
+        ✓ يُحفظ عرض دواجن الوطنية تحت معايير جودة عالية وتخزين مبرد ومثالي يضمن وصول طلبك طازجاً إلى باب منزلك وقت الغداء، مع التوصيل المجاني داخل المدينة.
+      </div>
+    </section>
+  </main>
+
+  <!-- خلفية السلة الجانبية -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- درج سلة المشتريات لإتمام الطلب -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="cart-header">
+      <h2>🛒 سلة المشتريات</h2>
+      <button type="button" class="close-cart-btn" onclick="closeCart()" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <!-- يتم تعبئتها تلقائياً عبر الجافاسكربت -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="summary-line">
+        <span>المجموع الفرعي</span>
+        <span id="subtotalText">35.000 ر.س</span>
+      </div>
+      <div class="summary-line">
+        <span>التوصيل</span>
+        <span style="color: var(--primary); font-weight: 700;">مجاني</span>
+      </div>
+      <div class="summary-total">
+        <span>الإجمالي النهائي</span>
+        <span id="totalText">35.000 ر.س</span>
+      </div>
+      <button type="button" class="confirm-order-btn" onclick="submitOrder()">
+        تأكيد وإرسال الطلب ✓
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // بيانات المنتج الأساسية
+    const PRODUCT = {
+      id: 'box-chicken-rice-10',
+      name: 'عرض بوكس 10 دجاج + 5 صحون صدور + أرز بسمتي 10 كيلو',
+      price: 35.000,
+      image: document.getElementById('productImg').src
+    };
+
+    let selectedQty = 1;
+    let cart = [];
+
+    // تغيير الكمية في الواجهة الرئيسية
+    function changeMainQty(delta) {
+      selectedQty = Math.max(1, selectedQty + delta);
+      document.getElementById('mainQty').textContent = selectedQty;
+    }
+
+    // زر "اطلب الآن" -> يضيف المنتج للسلة ويفتح السلة فوراً
+    function orderNow() {
+      const existingIndex = cart.findIndex(item => item.id === PRODUCT.id);
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += selectedQty;
+      } else {
+        cart.push({ ...PRODUCT, qty: selectedQty });
+      }
+      
+      // إعادة ضبط العداد الرئيسي إلى 1 بعد الإضافة
+      selectedQty = 1;
+      document.getElementById('mainQty').textContent = selectedQty;
+
+      renderCart();
+      openCart();
+    }
+
+    // فتح وإغلاق السلة
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('active');
+      document.getElementById('cartDrawer').classList.add('active');
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('active');
+      document.getElementById('cartDrawer').classList.remove('active');
+    }
+
+    // تعديل الكمية داخل السلة
+    function updateCartQty(delta) {
+      if (cart.length === 0) return;
+      cart[0].qty += delta;
+      if (cart[0].qty <= 0) {
+        cart = [];
+      }
+      renderCart();
+    }
+
+    // حذف المنتج من السلة
+    function removeItem() {
+      cart = [];
+      renderCart();
+    }
+
+    // تحديث واجهة السلة والعداد العلوي
+    function renderCart() {
+      const cartBody = document.getElementById('cartBody');
+      const cartFooter = document.getElementById('cartFooter');
+      const headerSummary = document.getElementById('headerCartSummary');
+
+      if (cart.length === 0) {
+        headerSummary.textContent = '0 | 0.000 ر.س';
+        cartFooter.style.display = 'none';
+        cartBody.innerHTML = `
+          <div class="empty-cart-msg">
+            <p style="font-size: 2.5rem; margin-bottom: 10px;">🛍️</p>
+            <p style="font-weight: 700; font-size: 1.1rem; color: #374151;">سلة المشتريات فارغة حالياً</p>
+            <p style="font-size: 0.9rem; margin-top: 6px;">اضغط على زر "اطلب الآن" لإضافة العرض وإكمال طلبك.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const item = cart[0];
+      const total = item.price * item.qty;
+
+      headerSummary.textContent = `${item.qty} | ${total.toFixed(3)} ر.س`;
+      document.getElementById('subtotalText').textContent = `${total.toFixed(3)} ر.س`;
+      document.getElementById('totalText').textContent = `${total.toFixed(3)} ر.س`;
+      cartFooter.style.display = 'block';
+
+      cartBody.innerHTML = `
+        <div class="cart-item-card">
+          <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">${item.price.toFixed(3)} ر.س</div>
+            <div class="cart-item-actions">
+              <div class="qty-control-inline" style="padding: 2px;">
+                <button type="button" class="qty-btn" style="width:28px;height:28px;" onclick="updateCartQty(-1)">−</button>
+                <span class="qty-num" style="width:32px;font-size:0.95rem;">${item.qty}</span>
+                <button type="button" class="qty-btn" style="width:28px;height:28px;" onclick="updateCartQty(1)">+</button>
+              </div>
+              <button type="button" class="remove-item-btn" onclick="removeItem()">حذف</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" onsubmit="event.preventDefault(); submitOrder();">
+          <h3>بيانات التوصيل</h3>
+          <div class="form-group">
+            <label for="custName">الاسم الكامل *</label>
+            <input type="text" id="custName" placeholder="أدخل اسمك الكريم" required>
+          </div>
+          <div class="form-group">
+            <label for="custPhone">رقم الجوال *</label>
+            <input type="tel" id="custPhone" placeholder="مثال: 05XXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label for="custAddress">العنوان بالتفصيل (المدينة / الحي / الشارع) *</label>
+            <textarea id="custAddress" rows="2" placeholder="اكتب عنوان التوصيل..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="custNotes">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="custNotes" placeholder="أي ملاحظات تخص التوصيل">
+          </div>
+        </form>
+      `;
+    }
+
+    // إتمام الطلب والتحقق من الحقول
+    function submitOrder() {
+      const nameInput = document.getElementById('custName');
+      const phoneInput = document.getElementById('custPhone');
+      const addressInput = document.getElementById('custAddress');
+
+      if (!nameInput || !nameInput.value.trim() || !phoneInput.value.trim() || !addressInput.value.trim()) {
+        alert('يرجى تعبئة الاسم ورقم الجوال وعنوان التوصيل لإتمام الطلب.');
+        return;
+      }
+
+      const item = cart[0];
+      const total = (item.price * item.qty).toFixed(3);
+      const customerName = nameInput.value.trim();
+      const orderNumber = Math.floor(10000 + Math.random() * 90000);
+
+      // تفريغ السلة وعرض رسالة النجاح
+      cart = [];
+      document.getElementById('headerCartSummary').textContent = '0 | 0.000 ر.س';
+      document.getElementById('cartFooter').style.display = 'none';
+
+      document.getElementById('cartBody').innerHTML = `
+        <div class="order-success-box">
+          <div class="success-icon">✓</div>
+          <h3 style="color: #166534; font-size: 1.3rem; margin-bottom: 8px;">تم استلام طلبك بنجاح!</h3>
+          <p style="color: #1f2937; font-size: 0.95rem; margin-bottom: 12px;">
+            شكراً لك <strong>${customerName}</strong>، رقم طلبك هو <strong>#${orderNumber}</strong>.
+          </p>
+          <p style="color: #4b5563; font-size: 0.9rem; margin-bottom: 18px;">
+            الإجمالي: <strong>${total} ر.س</strong> (الدفع عند الاستلام)<br>
+            سيتم التواصل معك قريباً لتأكيد التوصيل خلال 60 دقيقة.
+          </p>
+          <button type="button" class="confirm-order-btn" onclick="closeCart(); renderCart();">
+            العودة للمتجر
+          </button>
+        </div>
+      `;
+    }
+
+    // تهيئة أولية للسلة عند تحميل الصفحة
+    renderCart();
+  </script>
+</body>
+</html>
